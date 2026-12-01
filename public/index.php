@@ -15,6 +15,7 @@ require BASE_PATH . '/app/core/Database.php';
 require BASE_PATH . '/app/core/Model.php';
 require BASE_PATH . '/app/core/Auth.php';
 require BASE_PATH . '/app/core/Controller.php';
+require BASE_PATH . '/app/core/GoogleOAuth.php';
 require BASE_PATH . '/app/core/Router.php';
 
 foreach (glob(BASE_PATH . '/app/models/*.php') ?: [] as $file) {
@@ -48,6 +49,10 @@ $router = new Router();
 $router->get('/login',  'AuthController@showLogin');
 $router->post('/login', 'AuthController@login');
 $router->post('/logout', 'AuthController@logout');
+
+// Login Google (OAuth 2.0/OpenID Connect) — hanya akun kampus.
+$router->get('/auth/google',          'AuthController@googleStart');
+$router->get('/auth/google/callback', 'AuthController@googleCallback');
 
 /* ---------------------------------------------------------------- Dasbor (M5) */
 $router->get('/', 'DashboardController@index');

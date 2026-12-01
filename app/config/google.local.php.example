@@ -1,0 +1,40 @@
+<?php
+declare(strict_types=1);
+
+/**
+ * TEMPLATE kredensial Login Google — salin berkas ini menjadi `google.local.php`
+ * (diabaikan git) lalu isi nilai dari Google Cloud Console:
+ * https://console.cloud.google.com/
+ *
+ * Langkah sekali setel:
+ *  1. Buat proyek → APIs & Services → OAuth consent screen:
+ *     - User Type: External, atau Internal bila kampus memakai Google Workspace
+ *     - App name: "SPMI STIKOM El Rahma"; support email: akun pengelola
+ *     - Authorized domains: stikomelrahma.ac.id
+ *     - Scopes: openid, email, profile
+ *  2. Credentials → Create credentials → OAuth client ID → Web application,
+ *     lalu daftarkan Authorized redirect URIs (semua yang dipakai):
+ *       http://localhost/lpm/public/auth/google/callback    (Apache lokal)
+ *       https://<domain-live>/<path>/auth/google/callback   (live)
+ *       http://127.0.0.1:8080/auth/google/callback          (opsional, server uji)
+ *  3. Salin Client ID & Secret ke return[] di bawah.
+ *  4. Selama aplikasi masih berstatus Testing, daftarkan akun uji pada
+ *     OAuth consent screen → Test users.
+ *
+ * Kebijakan yang menempel pada alur ini:
+ *  - Hanya email berdomain `allowed_domains` (default: stikomelrahma.ac.id);
+ *  - Email juga wajib terdaftar sebagai pengguna aktif (menu Pengguna,
+ *    dibuat Super Admin) — akun kampus yang belum terdaftar ditolak;
+ *  - Login kata sandi tetap berfungsi sebagai jalur alternatif.
+ */
+
+return [
+    'client_id'     => '',
+    'client_secret' => '',
+
+    // Opsional — kosongkan untuk memakai otomatis absolute_url('/auth/google/callback'):
+    // 'redirect_uri' => 'https://<domain-live>/<path>/auth/google/callback',
+
+    // Opsional — perluas/mengganti domain kampus yang diizinkan:
+    // 'allowed_domains' => ['stikomelrahma.ac.id'],
+];

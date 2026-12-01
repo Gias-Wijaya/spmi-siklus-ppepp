@@ -28,10 +28,11 @@
 sistem/
 ├── README.md                     ← file ini
 ├── uji/
-│   ├── iterasi-3-monev/          skrip + hasil uji (79 pemeriksaan)
-│   ├── iterasi-4-ami/            skrip + hasil uji (223 pemeriksaan)
+│   ├── iterasi-3-monev/          skrip + hasil uji (96 pemeriksaan)
+│   ├── iterasi-4-ami/            skrip + hasil uji (230 pemeriksaan)
 │   ├── iterasi-5-followup/       skrip + hasil uji (101 pemeriksaan)
-│   └── iterasi-6/                skrip + hasil uji (55 pemeriksaan; jalankan lebih dulu)
+│   ├── iterasi-6/                skrip + hasil uji (81 pemeriksaan; jalankan lebih dulu)
+│   └── iterasi-7-google/         skrip + hasil uji (34 pemeriksaan; server uji dengan SPMI_MOCK_GOOGLE=1)
 └── desain/
     ├── 01-use-case.md            daftar aktor + use case + PlantUML
     ├── 02-erd.md                 entitas, relasi, Mermaid ERD
@@ -40,7 +41,7 @@ sistem/
     └── 05-activity-diagram.md    4 diagram aktivitas
 ```
 
-## ✅ Status kode: Iterasi 1–6 SELESAI (17 Nov 2026)
+## ✅ Status kode: Iterasi 1–11 SELESAI (1 Des 2026)
 
 Aplikasi nyata sudah dibangun di root proyek dan **teruji end-to-end**:
 
@@ -66,6 +67,8 @@ Aplikasi nyata sudah dibangun di root proyek dan **teruji end-to-end**:
 
 **Masukan review LPM lanjutan (25 Nov 2026 — regresi penuh 508/508):** B1 unit pemilik unggah dokumen sebagai peran **LPM, Waket 1–3** · B2 **standar S9 Kerjasama** (benih + `migrasi-masukan-lpm-2026-11-25.sql`) · B3 **dropdown filter unit Capaian per indikator dihapus** (tidak terpakai — tabel selalu merangkum seluruh unit pengisi) · B4 **target maksimal 100 (seluruh satuan) & nilai satuan % maksimal 100** · B5 pintasan **"Kembali ke dasbor"** pada halaman Instrumen AMI — bukti: `test-pelengkap.php` (B1/B2), `test-monev.php` (B3/B4), `test-ami.php` (B5); sebelumnya 21 Nov 2026: pencarian global paritas medan + 4 masukan foto-1…4 → 495/495.
 
+**Fitur Login Google akun kampus (1 Des 2026 — regresi penuh 542/542):** tombol **"Masuk dengan Google (Akun Kampus)"** pada halaman masuk dengan alur OAuth 2.0/OpenID Connect — `state` acak sekali pakai (anti CSRF), pertukaran kode **server-to-server** (`client_secret` tak pernah tampil di klien), dan tiga kebijakan sisi server: email **terverifikasi Google**, hanya domain kampus **`@stikomelrahma.ac.id`** (bisa diperluas via `google.allowed_domains`), serta email **wajib terdaftar & aktif** sebagai pengguna (pendaftaran melalui Super Admin — akun kampus yang belum terdaftar ditolak dengan pesan pendaftaran). **Login kata sandi tetap berfungsi** sebagai jalur alternatif; keberhasilan & penolakan tercatat pada jejak audit `login_google`. Kredensial di `app/config/google.local.php` (diabaikan git — salin dari `google.local.php.example`). Bukti: `sistem/uji/iterasi-7-google/test-google.php` (**34/34**) — diuji dengan mock internal (env `SPMI_MOCK_GOOGLE=1`, server uji) sehingga tanpa panggilan Google sungguhan; produksi tidak mengeset env tersebut.
+
 **Optimasi UI/UX (16 Nov 2026 — teruji ulang 328/328):** sidebar **responsif** (hamburger → offcanvas di HP), **Bootstrap Icons + favicon** (emoji terhapus), design system `app.css` (kartu/tabel/form/tombol/empty state), **judul ganda dihapus** (topbar = `<h1>` tunggal), **anti double-submit** (spinner), lihat-sandi di login, avatar inisial — seluruh teks yang dipantau skrip uji dipertahankan.
 
 **Optimasi UI/UX tahap 2 (18 Nov 2026 — regresi penuh 458/458):** **topbar seragam** (remah rot otomatis mengikuti rute + `<h1>` halaman) · **pencarian global** `GET /search` — satu kotak mencari dokumen SPMI, temuan AMI, dan rencana aksi (PIC difilter untuk anggota) dengan sorotan kata kunci, pintasan tekan `/` · **menu pengguna dropdown** (nama + unit + peran, Notifikasi, Jejak Audit, Keluar) menggantikan tombol "Keluar" · **sidebar mode ringkas** (klik toggle → ikon saja, preferensi disimpan di `localStorage`) · **page-head seragam** di seluruh halaman (ikon + deskripsi + aksi di slot kanan) · **strip mini-stat dasbor** (4 metrik dalam satu kartu) — seluruh teks yang dipantau skrip uji dipertahankan.
@@ -87,6 +90,7 @@ Aplikasi nyata sudah dibangun di root proyek dan **teruji end-to-end**:
 
 > Alternatif tanpa Apache: `php -S 127.0.0.1:8080 -t public public/router.php`
 > Konfigurasi DB ada di `app/config/config.php`. Unggahan tersimpan di `public/uploads/` (dieksekusi script-nya diblok).
+> **Login Google:** isi `app/config/google.local.php` (salin dari `google.local.php.example`) dengan Client ID & Secret dari Google Cloud Console. Server uji untuk suite iterasi-7 dijalankan dengan mock aktif: `$env:SPMI_MOCK_GOOGLE='1'; php -S 127.0.0.1:8080 -t public public/router.php` — Apache produksi tidak mengeset env tersebut sehingga mock mati total.
 
 **Urutan penggunaan:**
 1. Impor `03-database.sql` ke MySQL → struktur data jadi.

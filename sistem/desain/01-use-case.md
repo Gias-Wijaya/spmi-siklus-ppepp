@@ -16,7 +16,7 @@
 | Kode | Use Case | Aktor | Modul | Ringkas |
 |---|---|---|---|---|
 | **Umum & M5** ||||
-| UC-01 | Masuk / keluar sistem | A1, A2 | M5 | Autentikasi, sesi, profil |
+| UC-01 | Masuk / keluar sistem — kata sandi atau **akun Google kampus** (FR-16, iterasi 11) | A1, A2 | M5 | Autentikasi, sesi, profil |
 | UC-02 | Kelola pengguna & hak akses | A1 | M5 | Tambah/ubah/nonaktifkan pengguna, tetapkan role |
 | UC-03 | Kelola unit kerja | A1 | M5 | Unit beserta penanggung jawab |
 | UC-04 | Lihat dasbor | A1, A2 | M5 | Ringkasan capaian, temuan, dokumen kritis |

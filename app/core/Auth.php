@@ -25,13 +25,22 @@ final class Auth
             return false;
         }
 
+        self::loginUser($user);
+        return true;
+    }
+
+    /**
+     * Tetapkan sesi pengguna yang lolos autentikasi — dipakai oleh jalur
+     * kata sandi (attempt) maupun Login Google (AuthController::googleCallback).
+     */
+    public static function loginUser(array $user): void
+    {
         session_regenerate_id(true);
         $_SESSION['user_id'] = (int)$user['id'];
         Database::update('users', ['last_login_at' => date('Y-m-d H:i:s')], 'id = ?', [(int)$user['id']]);
 
         self::$loaded = false;
         self::$user   = null;
-        return true;
     }
 
     public static function check(): bool

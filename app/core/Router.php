@@ -10,6 +10,9 @@ final class Router
     private const PUBLIC_ROUTES = [
         'AuthController@showLogin',
         'AuthController@login',
+        // Login Google (akun kampus) — diakses sebelum sesi terbentuk.
+        'AuthController@googleStart',
+        'AuthController@googleCallback',
         // Item 12 — mode tamu: isi formulir kepuasan tanpa akun (/puas/{token}).
         'AmiController@guestFill',
         'AmiController@submitGuestFill',

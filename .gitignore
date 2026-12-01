@@ -13,6 +13,9 @@
 /logs/
 /sessions/
 
+# ===== Kredensial lokal Login Google (salin dari google.local.php.example) =====
+/app/config/google.local.php
+
 # ===== Artefak suite uji (cookie jar + PDF bukti; dibuat ulang saat test berjalan) =====
 /sistem/uji/**/*-test/
 
