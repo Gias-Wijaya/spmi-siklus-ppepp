@@ -208,7 +208,10 @@ echo "\n=== A. Prasyarat & halaman masuk ===\n";
 
 $r = $client->get('/login');
 ok($r['code'] === 200, 'halaman masuk terbuka');
-ok(str_contains($r['body'], 'Masuk dengan Google'), 'tombol "Masuk dengan Google (Akun Kampus)" tampil');
+ok(str_contains($r['body'], 'Masuk dengan Google')
+    && strpos($r['body'], 'name="password"') !== false
+    && strpos($r['body'], 'name="password"') < strpos($r['body'], 'id="googleLogin"'),
+    'tombol "Masuk dengan Google" tampil setelah formulir kata sandi');
 ok(str_contains($r['body'], '/auth/google'), 'tombol menautkan ke alur /auth/google');
 ok(str_contains($r['body'], 'name="password"'), 'formulir kata sandi tetap tersedia (jalur lama utuh)');
 
