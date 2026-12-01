@@ -43,7 +43,7 @@
 </button>
 
 <div class="text-center text-muted small mt-3 mb-1">
-    <i class="bi bi-info-circle me-1"></i>Gunakan email kampus @stikomelrahma.ac.id dan kata sandi Anda,
+    <i class="bi bi-info-circle me-1"></i>Gunakan email kampus dan kata sandi Anda,
     atau klik "Masuk dengan Google".<br>
     Belum punya akses? Hubungi LPM.
 </div>
