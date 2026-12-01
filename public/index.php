@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * Front controller — Sistem Informasi Penjaminan Mutu Internal
+ * Front controller — El Rahma Integrated Quality Assurance
  * STIKOM El Rahma · PHP 8.5 · MySQL · Bootstrap 5 (tanpa framework)
  *
  * Akses: http://localhost/lpm/public/

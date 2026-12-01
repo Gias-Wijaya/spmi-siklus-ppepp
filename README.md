@@ -1,4 +1,4 @@
-# Sistem Informasi Penjaminan Mutu Internal — STIKOM El Rahma
+# El Rahma Integrated Quality Assurance — STIKOM El Rahma
 
 Sistem informasi berbasis **siklus PPEPP** (Perencanaan–Pelaksanaan–Evaluasi–Pengendalian–Peningkatan) untuk pengelolaan dokumen dan kinerja mutu di STIKOM El Rahma. Lima modul terintegrasi dalam satu basis data, dengan hak akses berbasis peran: **LPM sebagai Super Admin**, **Wakil Ketua I–III sebagai anggota**.
 

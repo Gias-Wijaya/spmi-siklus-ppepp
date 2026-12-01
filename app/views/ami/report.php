@@ -245,6 +245,6 @@ $avgAll = $scored
 </div>
 
 <div class="text-muted small no-print">
-    Laporan dihasilkan otomatis oleh Sistem Informasi Penjaminan Mutu Internal — dicetak
+    Laporan dihasilkan otomatis oleh El Rahma Integrated Quality Assurance — dicetak
     <?= e(date('d/m/Y H:i')) ?> oleh <?= e((string)(Auth::user()['name'] ?? '-')) ?>.
 </div>

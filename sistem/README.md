@@ -1,6 +1,8 @@
-# SISTEM INFORMASI PENJAMINAN MUTU INTERNAL — STIKOM EL RAHMA
+# EL RAHMA INTEGRATED QUALITY ASSURANCE — STIKOM EL RAHMA
 
-**Judul:** Sistem Informasi Penjaminan Mutu Internal untuk Pengelolaan Dokumen dan Kinerja di STIKOM El Rahma Berbasis Siklus PPEPP
+**Nama aplikasi:** El Rahma Integrated Quality Assurance
+
+**Judul (skripsi):** Sistem Informasi Penjaminan Mutu Internal untuk Pengelolaan Dokumen dan Kinerja di STIKOM El Rahma Berbasis Siklus PPEPP
 
 ## Spesifikasi
 

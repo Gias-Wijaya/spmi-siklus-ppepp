@@ -44,7 +44,7 @@ if (getenv('SPMI_MOCK_GOOGLE')) {
 }
 
 return [
-    'app_name'    => 'Sistem Informasi Penjaminan Mutu Internal',
+    'app_name'    => 'El Rahma Integrated Quality Assurance',
     'app_tagline' => 'STIKOM El Rahma',
 
     // URL dasar otomatis: '/lpm/public' saat diakses via localhost/lpm/public
